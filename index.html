@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 { color: #174ea6; }
+        input, button {
+            padding: 12px;
+            margin: 6px;
+        }
+        button {
+            background: #174ea6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        table {
+            margin: 20px auto;
+            background: white;
+            width: 90%;
+        }
+        td, th {
+            padding: 12px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Management System</h1>
+<p>Welcome to our student portal</p>
+
+<input id="name" placeholder="Student Name">
+<input id="roll" placeholder="Roll Number">
+<button onclick="addStudent()">Add Student</button>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Roll Number</th>
+    </tr>
+    <tbody id="students"></tbody>
+</table>
+
+<script>
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let roll = document.getElementById("roll").value;
+
+    if (name === "" || roll === "") {
+        alert("Please enter all details");
+        return;
+    }
+
+    let row = document.createElement("tr");
+    row.innerHTML = `<td>${name}</td><td>${roll}</td>`;
+    document.getElementById("students").appendChild(row);
+
+    document.getElementById("name").value = "";
+    document.getElementById("roll").value = "";
+}
+</script>
+
+</body>
+  </html>
+  
